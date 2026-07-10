@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+@theme {
+  /* Palette GameStore : Noir dominant, Orange en accent, Blanc attenue */
+  --color-noir: #0a0a0a;
+  --color-noir-soft: #141414;
+  --color-noir-card: #1c1c1c;
+  --color-noir-border: #2a2a2a;
+
+  --color-orange-50: #fff4ed;
+  --color-orange-100: #ffe4d3;
+  --color-orange-300: #ffb17a;
+  --color-orange-400: #ff9147;
+  --color-orange-500: #ff7a1a;
+  --color-orange-600: #f2610a;
+  --color-orange-700: #c94a08;
+
+  --color-blanc-fort: #f5f5f5;
+  --color-blanc-faible: #d4d4d4;
+  --color-blanc-muted: #9a9a9a;
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-noir);
+  color: var(--color-blanc-fort);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-noir-soft);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-orange-600);
+  border-radius: 999px;
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg bg-orange-500 px-5 py-2.5 font-semibold text-noir transition-colors hover:bg-orange-400 disabled:opacity-50 disabled:cursor-not-allowed;
+}
+
+.btn-secondary {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg border border-noir-border bg-noir-card px-5 py-2.5 font-semibold text-blanc-fort transition-colors hover:border-orange-500 hover:text-orange-400;
+}
+
+.btn-danger {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg bg-red-600/90 px-4 py-2 font-semibold text-white transition-colors hover:bg-red-500;
+}
+
+.card {
+  @apply rounded-xl border border-noir-border bg-noir-card;
+}
+
+.input-field {
+  @apply w-full rounded-lg border border-noir-border bg-noir-soft px-4 py-2.5 text-blanc-fort placeholder-blanc-muted outline-none transition-colors focus:border-orange-500;
+}
+
+.label-field {
+  @apply mb-1.5 block text-sm font-medium text-blanc-faible;
+}
+
+.badge {
+  @apply inline-flex items-center rounded-full px-2.5 py-1 text-xs font-semibold;
+}
+
+@media print {
+  .no-print { display: none !important; }
+}
